@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>مساعد CRA الذكي</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar" id="sidebar" aria-label="المحادثات">
+      <header class="brand">
+        <div class="brand-mark" aria-hidden="true">C</div>
+        <div><h1>مساعد CRA</h1><p>مساعدك الذكي بالعربي</p></div>
+      </header>
+      <button class="new-chat" id="newChatBtn" type="button">+ محادثة جديدة</button>
+      <label class="search-box">
+        <span class="sr-only">ابحث في المحادثات</span>
+        <input id="searchInput" type="search" placeholder="ابحث في المحادثات…" autocomplete="off">
+      </label>
+      <nav class="conversation-list" id="conversationList" aria-label="قائمة المحادثات"></nav>
+      <p class="empty-list" id="emptyList" hidden>لا توجد محادثات مطابقة.</p>
+      <footer class="sidebar-footer">
+        <div class="connection" id="connectionStatus" role="status" aria-live="polite">
+          <span class="connection-dot" aria-hidden="true"></span>
+          <span id="connectionText">جارٍ فحص الاتصال…</span>
+        </div>
+        <div class="user-row" id="userRow" hidden>
+          <span class="avatar" id="userAvatar" aria-hidden="true">؟</span>
+          <span class="user-name" id="userName"></span>
+          <button class="link-btn" id="logoutBtn" type="button">خروج</button>
+        </div>
+        <a class="google-btn" id="googleLoginBtn" href="/auth/google/start">
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+            <path fill="#4285F4" d="M23.5 12.3c0-.9-.1-1.5-.3-2.2H12v4.3h6.5c-.1 1.1-.8 2.7-2.4 3.8l3.7 2.9c2.3-2.1 3.7-5.1 3.7-8.8z"/>
+            <path fill="#34A853" d="M12 24c3.2 0 5.9-1.1 7.9-2.9l-3.7-2.9c-1 .7-2.4 1.2-4.2 1.2-3.2 0-5.9-2.1-6.8-5l-3.9 3C3.3 21.3 7.3 24 12 24z"/>
+            <path fill="#FBBC05" d="M5.2 14.4c-.2-.7-.4-1.5-.4-2.4s.1-1.7.4-2.4l-3.9-3C.5 8.2 0 10 0 12s.5 3.8 1.3 5.4l3.9-3z"/>
+            <path fill="#EA4335" d="M12 4.7c1.8 0 3 .8 3.7 1.4l3.3-3.2C17.9 1.1 15.2 0 12 0 7.3 0 3.3 2.7 1.3 6.6l3.9 3c.9-2.8 3.6-4.9 6.8-4.9z"/>
+          </svg>
+          <span>تسجيل الدخول بجوجل</span>
+        </a>
+      </footer>
+    </aside>
+    <div class="scrim" id="scrim" hidden></div>
+    <main class="chat-pane">
+      <header class="chat-header">
+        <button class="icon-btn menu-btn" id="menuBtn" type="button" aria-label="فتح قائمة المحادثات">☰</button>
+        <div class="chat-title">
+          <h2 id="activeTitle">محادثة جديدة</h2>
+          <p id="activeMeta">الوضع التجريبي المحلي يعمل حتى دون تسجيل دخول</p>
+        </div>
+        <span class="mode-badge" id="modeBadge">تجريبي</span>
+      </header>
+      <section class="messages" id="messages" aria-label="رسائل المحادثة" aria-live="polite"></section>
+      <section class="approvals" id="approvals" aria-label="طلبات الموافقة" hidden></section>
+      <form class="composer" id="composer">
+        <label class="sr-only" for="messageInput">اكتب رسالتك</label>
+        <textarea id="messageInput" rows="1"
+          placeholder="اكتب رسالتك هنا… (Enter للإرسال، Shift+Enter لسطر جديد)"></textarea>
+        <button class="send-btn" id="sendBtn" type="submit" aria-label="إرسال الرسالة">إرسال</button>
+      </form>
+      <p class="composer-hint">المساعد قد يخطئ؛ راجع المعلومات المهمة. أي إجراء حساس يحتاج موافقتك أولًا.</p>
+    </main>
+  </div>
+  <script src="app.js" defer></script>
+</body>
+</html>
