@@ -6,6 +6,7 @@
   <meta name="color-scheme" content="light dark">
   <title>مساعد CRA الذكي</title>
   <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="agents.css">
 </head>
 <body>
   <div class="app">
@@ -50,8 +51,23 @@
           <h2 id="activeTitle">محادثة جديدة</h2>
           <p id="activeMeta">الوضع التجريبي المحلي يعمل حتى دون تسجيل دخول</p>
         </div>
+        <button class="team-toggle" id="teamToggle" type="button" aria-expanded="false" aria-controls="agentTeam">
+          <span aria-hidden="true">✦</span><span>فريق الوكلاء</span>
+        </button>
         <span class="mode-badge" id="modeBadge">تجريبي</span>
       </header>
+      <section class="agent-team" id="agentTeam" aria-label="فريق الوكلاء" hidden tabindex="-1">
+        <div class="team-heading">
+          <div>
+            <p class="team-eyebrow">مركز التحكم</p>
+            <h2>فريق CRA الحالي</h2>
+          </div>
+          <button class="team-close" id="teamClose" type="button" aria-label="إغلاق لوحة الوكلاء">×</button>
+        </div>
+        <p class="team-note">دي قائمة بالمكوّنات المسجلة في المحرك. تشغيل المهام من المحادثة وعرض تقدمها المباشر لسه مش مربوطين بالواجهة.</p>
+        <div class="agent-grid" id="agentGrid"></div>
+        <div class="team-safety"><span aria-hidden="true">●</span> الأدوات محددة مسبقًا؛ لا يوجد وصول عام للطرفية أو تنفيذ تلقائي لهدف خارجي.</div>
+      </section>
       <section class="messages" id="messages" aria-label="رسائل المحادثة" aria-live="polite"></section>
       <section class="approvals" id="approvals" aria-label="طلبات الموافقة" hidden></section>
       <form class="composer" id="composer">
@@ -63,6 +79,7 @@
       <p class="composer-hint">المساعد قد يخطئ؛ راجع المعلومات المهمة. أي إجراء حساس يحتاج موافقتك أولًا.</p>
     </main>
   </div>
+  <script src="agents.js" defer></script>
   <script src="app.js" defer></script>
 </body>
 </html>

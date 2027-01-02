@@ -1,0 +1,29 @@
+.team-toggle, .team-close { border: 1px solid var(--border); border-radius: 10px; background: var(--surface); color: var(--text); }
+.team-toggle { display: inline-flex; align-items: center; gap: 8px; padding: 8px 11px; font-weight: 700; white-space: nowrap; }
+.team-toggle:hover, .team-close:hover { background: var(--surface-2); }
+.team-toggle[aria-expanded="true"] { border-color: var(--accent); color: var(--accent); }
+.agent-team { margin: 14px 18px 0; padding: 16px; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); box-shadow: var(--shadow); }
+.agent-team[hidden] { display: none; }
+.team-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.team-heading h2 { margin: 0; font-size: 19px; }
+.team-eyebrow { margin: 0 0 3px; color: var(--accent); font-size: 12px; font-weight: 800; }
+.team-close { width: 36px; height: 36px; font-size: 22px; line-height: 1; }
+.team-note { margin: 10px 0 14px; color: var(--muted); line-height: 1.7; font-size: 14px; }
+.agent-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.agent-card { min-width: 0; padding: 13px; border: 1px solid var(--border); border-radius: 12px; background: var(--bg); }
+.agent-card-top { display: flex; align-items: start; justify-content: space-between; gap: 8px; }
+.agent-card h3 { margin: 0 0 8px; font-size: 15px; }
+.agent-kind { color: var(--muted); font-size: 11px; white-space: nowrap; }
+.agent-card code { display: inline-block; direction: ltr; border-radius: 6px; padding: 3px 7px; background: var(--accent-soft); color: var(--accent); font-size: 12px; }
+.agent-card p { margin: 9px 0 0; line-height: 1.65; font-size: 13px; }
+.agent-card .agent-detail { color: var(--muted); }
+.team-safety { margin-top: 12px; color: var(--muted); font-size: 12px; line-height: 1.6; }
+.team-safety span { color: var(--ok); font-size: 10px; }
+@media (max-width: 760px) {
+  .team-toggle { padding: 7px 9px; font-size: 12px; }
+  .agent-team { margin: 10px 12px 0; padding: 13px; }
+  .agent-grid { grid-template-columns: 1fr; }
+  .chat-header { gap: 7px; padding-inline: 10px; }
+  .chat-title p { font-size: 11px; }
+  .mode-badge { padding: 4px 7px; font-size: 10px; }
+}
